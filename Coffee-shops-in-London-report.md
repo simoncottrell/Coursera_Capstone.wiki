@@ -19,3 +19,18 @@ Obviously the number of existing coffee shops in the vicinity of a station is on
 A list of London Underground stations, including fare zones and usage statistics for 2019 (before the COVID-19 pandemic) is available on [Wikipedia](https://en.wikipedia.org/wiki/List_of_London_Underground_stations).  Geographic coordinates for each station are available on [OpenStreetMap](https://wiki.openstreetmap.org/wiki/List_of_London_Underground_stations).  We will scrape these two pages and combine the tables.  We will restrict our analysis to the central zone (Zone 1), as the other zones are predominantly residential areas, so there is likely to be less demand there for coffee shops from station users.
 
 For each station in Zone 1, we will use the Foursquare API to find coffee shops within 200 metres of each station.  We will then calculate the number of coffee shops per million station users for each station, and further analyse the locations of the stations with a low value of this ratio.
+
+
+## Methodology
+
+### Station data retrieval and cleaning
+A list of London Underground stations, including fare zones and usage statistics, was downloaded from [https://en.wikipedia.org/wiki/List_of_London_Underground_stations](https://en.wikipedia.org/wiki/List_of_London_Underground_stations) and the table was parsed using `pandas`.  Only stations in Zone 1 (including those lying on the Zone 1/2 boundary) were retained for analysis.  A similar table of London Underground stations, but containing geographical co-ordinates of the stations, was obtained from [https://wiki.openstreetmap.org/wiki/List_of_London_Underground_stations](https://wiki.openstreetmap.org/wiki/List_of_London_Underground_stations).  This was merged with the main table to produce a table of all zone 1 stations with the following information:
+* Name
+* 2019 usage (millions)
+* Latitude
+* Longitude
+
+Unfortunately there are a few anomalies in the data, which were resolved as follows:
+* In the Wikipedia table, `Edgware Road` in fact refers to two nearby stations, which each have their own usage figure.  The OpenStreetMap table uses suffixes to distinguish them.  The table extracted from Wikipedia was manually edited to use the same suffixes as the OpenStreetMap table before merging.
+* Some large stations have two parts, which are listed separately in the Wikipedia table and/or the OpenStreetMap table, but there is just a combined usage figure for the whole station.  In order to retain just one entry for the whole station, duplicate station names were removed after merging the tables.
+
