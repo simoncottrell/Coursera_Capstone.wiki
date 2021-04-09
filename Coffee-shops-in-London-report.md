@@ -34,3 +34,7 @@ Unfortunately there are a few anomalies in the data, which were resolved as foll
 * In the Wikipedia table, `Edgware Road` in fact refers to two nearby stations, which each have their own usage figure.  The OpenStreetMap table uses suffixes to distinguish them.  The table extracted from Wikipedia was manually edited to use the same suffixes as the OpenStreetMap table before merging.
 * Some large stations have two parts, which are listed separately in the Wikipedia table and/or the OpenStreetMap table, but there is just a combined usage figure for the whole station.  In order to retain just one entry for the whole station, duplicate station names were removed after merging the tables.
 
+### Obtaining data on existing coffee shop locations
+The Foursquare API was used to obtain a list of coffee shops within a 200-metre radius of each zone 1 station.  The 200-metre threshold was chosen because in most cases this avoids overlap between the areas around nearby stations, which can be seen by plotting the area around each station on a map.
+
+The density of coffee shops in relation to the number of station users was then calculated by dividing the number of coffee shops by the usage figure for each station.  The stations with the lowest ratio of coffee shops to station users (<0.3 per million, which includes 20 stations), were taken for further analysis.
