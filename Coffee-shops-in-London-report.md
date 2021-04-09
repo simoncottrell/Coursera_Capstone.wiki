@@ -38,3 +38,6 @@ Unfortunately there are a few anomalies in the data, which were resolved as foll
 The Foursquare API was used to obtain a list of coffee shops within a 200-metre radius of each zone 1 station.  The 200-metre threshold was chosen because in most cases this avoids overlap between the areas around nearby stations, which can be seen by plotting the area around each station on a map.
 
 The density of coffee shops in relation to the number of station users was then calculated by dividing the number of coffee shops by the usage figure for each station.  The stations with the lowest ratio of coffee shops to station users (<0.3 per million, which includes 20 stations), were taken for further analysis.
+
+### Clustering the stations with a low coffee shop ratio
+The locations of the stations with a low coffee shop to station users ratio were clustered using k-means clustering (_k_=5), to see whether there was any pattern to where in London these stations were located.
