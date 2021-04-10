@@ -40,4 +40,23 @@ The Foursquare API was used to obtain a list of coffee shops within a 200-metre 
 The density of coffee shops in relation to the number of station users was then calculated by dividing the number of coffee shops by the usage figure for each station.  The stations with the lowest ratio of coffee shops to station users (<0.3 per million, which includes 20 stations), were taken for further analysis.
 
 ### Clustering the stations with a low coffee shop ratio
-The locations of the stations with a low coffee shop to station users ratio were clustered using k-means clustering (_k_=5), to see whether there was any pattern to where in London these stations were located.
+The locations of the stations with a low coffee shop to station users ratio were clustered using k-means clustering, to see whether there was any pattern to where in London these stations were located.  Local knowledge was applied to use the most appropriate value of _k_.  These clusters were plotted on a map.
+
+## Results
+The map below shows the locations of the 20 stations with the lowest ratio of coffee shops to station users:
+
+
+k-means clustering was performed using various values of k, and using local knowledge, it was judged that _k_=6 gave the most sensible grouping of stations.  The map below shows the clusters, with the radius of the marker proportional to the number of stations in the cluster.
+
+
+## Discussion
+Six geographical clusters of stations were identified where there may appear to be a gap in the market for coffee shops, based on numbers of existing coffee shops and station usage figures.  I have identified three groups from these clusters:
+1. This group comprises two clusters around the edge of the royal parks (Hyde Park and Green Park).  Whilst in principle there may be a gap in the market for coffee shops in these areas, the proximity to the parks may mean that the availability of suitable premises is limited.
+2. This group comprises two clusters on the edge of the central London area, around South Kensington and Vauxhall/Pimlico.  These are primarily residential areas, so many of the station users will be near to their homes as they are passing through the station, so they may be less inclined to stop and visit coffee shops.
+3. This group comprises two clusters in the most central part of London - one around Covent Garden, which is a major tourist area, and one around the City of London/London Bridge, which is a major business district.  Users of these stations are particularly likely to be visitors to the area, which may increase their demand for coffee shops.
+
+I therefore recommend that someone looking to establish a new coffee shop should consider the Covent Garden or City of London/London Bridge, as these areas are likely to have a particularly high demand, relative to what the raw figures would suggest.
+
+
+## Conclusion
+I have performed an analysis of the density of coffee shops, relative to station usage figures, around central London Underground stations, to identify where there may be a gap in the market.  I identified several geographical clusters of stations with a low number of coffee shops, and applied additional local knowledge to suggest which of these may be particularly suitable to look to establish a new coffee shop.
