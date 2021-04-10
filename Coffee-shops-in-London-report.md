@@ -45,9 +45,11 @@ The locations of the stations with a low density of coffee shops (relative to st
 
 ## Results
 The map below shows the locations of the 20 stations with the lowest ratio of coffee shops to station users:
+
 ![](https://github.com/simoncottrell/Coursera_Capstone/blob/master/Low%20coffee%20stations.png)
 
 _k_-means clustering was performed using various values of _k_, and using local knowledge, it was judged that _k_=6 gave the most appropriate grouping of stations.  The map below shows the clusters, with the radius of the marker proportional to the number of stations in the cluster:
+
 ![](https://github.com/simoncottrell/Coursera_Capstone/blob/master/Low%20coffee%20stations%20clustered.png)
 
 
